@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstracción: Diapositivas Interactivas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --primary: #8b5cf6; /* Violeta */
+            --accent: #10b981; /* Verde esmeralda */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal de la presentación */
+        .slide-deck {
+            width: 800px;
+            height: 500px;
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de progreso superior */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 33%; /* Inicial */
+            transition: width 0.5s ease;
+        }
+
+        /* Área de las diapositivas */
+        .slides-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        /* Tipografía */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        /* Elementos visuales (Iconos y Formas) */
+        .visual-area {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .big-icon {
+            font-size: 4rem;
+            color: var(--text-main);
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .comparison-box {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .map-card {
+            flex: 1;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .map-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .map-real i { color: #ef4444; } /* Rojo */
+        .map-abstract i { color: #10b981; } /* Verde */
+
+        /* Controles de navegación */
+        .controls {
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .page-number {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .nav-btn {
+            background: white;
+            color: var(--bg-color);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            background: var(--primary);
+            color: black;
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-deck">
+        <!-- Barra de progreso superior -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="slides-container">
+            
+            <!-- Slide 1: Portada -->
+            <div class="slide active" id="slide1">
+                <i class="fa-solid fa-layer-group big-icon" style="width: fit-content; margin-bottom: 20px;"></i>
+                <h1>Pilar 3:<br>Abstracción</h1>
+                <p>La habilidad de filtrar el ruido y quedarte solo con la señal. Descubre por qué "menos es más" en la informática.</p>
+            </div>
+
+            <!-- Slide 2: Definición -->
+            <div class="slide" id="slide2">
+                <h2>¿Qué es abstraer?</h2>
+                <p>Es el proceso de <strong style="color: white;">ignorar los detalles irrelevantes</strong> de un problema para centrarse solo en la información esencial.</p>
+                <div class="visual-area">
+                    <div style="border-left: 4px solid var(--primary); padding-left: 20px;">
+                        <p style="font-size: 1.1rem; margin: 0;"><em>"Si intentas prestar atención a todo, no entenderás nada. La abstracción simplifica la complejidad."</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: El Ejemplo del Mapa -->
+            <div class="slide" id="slide3">
+                <h2>La Metáfora del Mapa</h2>
+                <p>Imagina que necesitas ir de una estación de metro a otra. ¿Qué mapa te sirve más?</p>
+                
+                <div class="comparison-box">
+                    <div class="map-card map-real">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <h4 style="margin: 0; color:white;">Mapa Satelital</h4>
+                        <p style="font-size: 0.8rem; margin-top: 10px;">Muestra árboles, color de edificios, tráfico, nubes.</p>
+                        <span style="color: #ef4444; font-size: 0.8rem; font-weight: bold;">DEMASIADO RUIDO</span>
+                    </div>
+                    
+                    <div class="map-card map-abstract">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <h4 style="margin: 0; color:white;">Mapa del Metro</h4>
+                        <p style="font-size: 0.8rem; margin-top: 10px;">Solo muestra líneas, conexiones y nombres de estaciones.</p>
+                        <span style="color: #10b981; font-size: 0.8rem; font-weight: bold;">ABSTRACCIÓN PURA</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controles inferiores -->
+        <div class="controls">
+            <span class="page-number" id="pageIndicator">1 / 3</span>
+            <div style="display: flex; gap: 10px;">
+                <button class="nav-btn secondary" id="prevBtn" onclick="changeSlide(-1)" style="display: none;">Anterior</button>
+                <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function changeSlide(direction) {
+            // Ocultar slide actual
+            document.getElementById(`slide${currentSlide}`).classList.remove('active');
+            
+            // Calcular nuevo slide
+            currentSlide += direction;
+
+            // Validar límites
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+
+            // Mostrar nuevo slide
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+
+            // Actualizar barra de progreso
+            const percentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+
+            // Actualizar texto indicador
+            document.getElementById('pageIndicator').innerText = `${currentSlide} / ${totalSlides}`;
+
+            // Manejar visibilidad de botones
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (currentSlide === 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+            }
+
+            if (currentSlide === totalSlides) {
+                nextBtn.innerHTML = 'Finalizar <i class="fa-solid fa-check"></i>';
+                // Opcional: Cambiar color al finalizar
+                nextBtn.style.background = 'var(--accent)';
+            } else {
+                nextBtn.innerHTML = 'Siguiente <i class="fa-solid fa-arrow-right"></i>';
+                nextBtn.style.background = 'white';
+            }
+        }
+    </script>
+
+</body>
+</html>
